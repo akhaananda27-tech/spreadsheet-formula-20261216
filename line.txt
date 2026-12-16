@@ -1,0 +1,19 @@
+Google Sheets — every overdue client in one cell, ready to paste into the chase email:
+
+=IFERROR(TEXTJOIN(", ",TRUE,SORT(UNIQUE(FILTER(A2:A5,(A2:A5<>"")*(B2:B5<TODAY())*(C2:C5="No"))))),"None overdue")
+
+Example (today = 2026-12-16):
+Client | Due | Paid?
+Ana | 2026-12-01 | No
+Budi | 2026-12-10 | Yes
+Citra | 2026-11-20 | No
+Dedi | 2026-12-20 | No
+Returns: Ana, Citra
+
+Reach for it on the weekly payment-sheet scan: no more eyeballing rows and hand-typing who to chase — it lists each overdue client once, alphabetically.
+
+Error checklist:
+- Due must be real dates, not text like "1 Dec" — text never satisfies <TODAY().
+- Paid? must be exactly Yes/No; "no " (trailing space) or a blank won't match "No".
+- Keep ranges aligned and header-free (A2:A5, B2:B5, C2:C5); grow all three together, e.g. to row 500.
+- Blank client rows are skipped by A2:A5<>""; zero matches shows "None overdue", not #N/A.
